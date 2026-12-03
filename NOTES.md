@@ -5,3 +5,40 @@
 - Debugging: GitHub Models was retired (July 2026); a fake-token test proved the
   real service wasn't answering. Switched to Azure OpenAI by changing only the
   endpoint, key and deployment name, which is the IChatClient benefit.
+
+  # Day 2: prompts and structured output
+
+## What I learned
+- A good prompt has five parts: role, task, exact output format, rules, and
+  (optionally) examples. Vague prompts give vague, inconsistent output.
+- Code needs fields, not prose, so I ask the model for JSON and turn it into a
+  C# record with System.Text.Json.
+- Models give *likely* answers, not guaranteed ones. They can wrap JSON in
+  code fences, invent their own field names, or make up values.
+- JSON mode (ResponseFormat = Json) guarantees valid JSON *syntax*, not
+  correct *content*.
+- Low temperature (0.1) for extraction, because I want the same answer every time.
+
+## Experiments and results
+| Run | First try | After retry |
+|---|---|---|
+| Detailed prompt, temperature 0.1 | [X/5] | [X/5] |
+| Detailed prompt, temperature 1.5 | 5/5 | 5/5 |
+| Weak prompt ("Summarise as JSON") | [X/5] | [X/5] |
+
+- **Temperature 1.5:** the JSON format still held; the content varied between runs.
+- **Invented data:** with no year in "15 Jan", the model returned 2024 (in the past),
+  despite "never invent". Fixed by putting today's date in the prompt and
+  rejecting past ETAs in code. Phoenix now gets [2027-01-15].
+- **Ambiguity:** "Meera hasn't replied" was treated as the owner. Fixed with the
+  rule "owner only if the email says so".
+- **Silent failure:** with the weak prompt, the model invented field names and
+  System.Text.Json ignored them, so empty objects counted as "OK" and 5/5 was a
+  false score. Fixed by validating required fields, allowed statuses and business rules.
+- **Retry:** the first retry failed because it didn't tell the model the expected
+  shape. Once the retry message included the shape, the model could correct itself.
+
+## Interview line
+"My first metric said 5/5, but the data was empty. I validate the shape, values
+and business rules after parsing, and feed specific errors back to the model
+for one retry. Valid JSON doesn't mean correct data."
