@@ -42,3 +42,22 @@
 "My first metric said 5/5, but the data was empty. I validate the shape, values
 and business rules after parsing, and feed specific errors back to the model
 for one retry. Valid JSON doesn't mean correct data."
+
+# Day 3: tool calling
+
+## How it works
+- The model never runs my code. It asks for a call (FunctionCallContent), my app runs
+  the method (UseFunctionInvocation), and the result goes back (FunctionResultContent).
+- [Description] on methods and parameters is how the model chooses a tool and its arguments.
+
+## Results
+| Question | Tool(s) called | Correct? |
+|---|---|---|
+| Priya's work | | |
+| What's overdue | | |
+| Sana's overdue | | |
+| Arjun (not in data) | | |
+| Most open tasks (before/after GetAllTasks) | | |
+
+- Vague description ("Gets tasks."): (what happened)
+- Lesson: an agent is only as good as its tools and their descriptions.
