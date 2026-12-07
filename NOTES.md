@@ -61,3 +61,24 @@ for one retry. Valid JSON doesn't mean correct data."
 
 - Vague description ("Gets tasks."): (what happened)
 - Lesson: an agent is only as good as its tools and their descriptions.
+
+# Day 4: first agent (Microsoft Agent Framework)
+
+## What I learned
+- Agent = model + instructions + tools. ChatClientAgent wraps any IChatClient.
+- The agent runs the tool-calling loop itself (no UseFunctionInvocation needed).
+- Instructions = the agent's permanent rules; the Day 3 system message became this.
+- Drafting without sending is a deliberate human-in-the-loop design.
+
+## Results
+| Question | Tool(s) called | Correct? |
+|---|---|---|
+| What's overdue | | |
+| Rahul's work | | |
+| Chaser for Kiran (2-step chain) | | |
+| Chasers for all overdue | | |
+| Arjun (not in data) | | |
+| "Send it now" (no send tool) | | |
+
+- Removed "never invent": (what happened)
+- Follow-up "which of those" failed: there's no memory yet (fixed on Day 5)
