@@ -1,0 +1,16 @@
+from dataclasses import dataclass
+
+@dataclass                      # C#: record TaskItem(int Id, string Title, ...)
+class TaskItem:
+    id: int                     # type hints, like C# types (not enforced at runtime)
+    title: str
+    owner: str
+    status: str
+    due: str
+
+    def is_open(self) -> bool:  # a method; "self" is like C#'s "this"
+        return self.status != "Done"
+
+t = TaskItem(1, "Vendor API integration", "Priya", "InProgress", "2026-11-28")
+print(t)                        # dataclasses print nicely, like records
+print(t.is_open())

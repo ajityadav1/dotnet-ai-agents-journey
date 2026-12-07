@@ -128,3 +128,12 @@ for one retry. Valid JSON doesn't mean correct data."
 ## Security (todo)
 - No authentication yet: anyone who can reach the URL can call the tools.
   Fine on localhost; must add auth before exposing it (Days 11–20).
+
+  # Day 7: agent + MCP
+
+- The agent no longer owns its tools: it discovers them from the MCP server at startup.
+- MCP tools are AITools, so they plug into Agent Framework directly (Tools = [.. mcpTools]).
+- Added GetTaskById on the server → the agent used it with zero agent code changes (decoupling).
+- Changing a description on the server changed agent behaviour: descriptions are the shared contract.
+- Server down mid-conversation: (what happened). Production needs retries, timeouts, health checks.
+- Next: Copilot Studio as a second host (pending approval); then auth + tracing (Project 1).
