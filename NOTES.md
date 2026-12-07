@@ -110,3 +110,21 @@ for one retry. Valid JSON doesn't mean correct data."
 - Fixes: keep the last N turns, or summarise older turns.
 - Privacy: stored conversations can hold personal or client data → secure storage,
   access control, retention and deletion policy.
+
+  # Day 6: MCP server
+
+## Concepts
+- MCP = standard plug between AI apps and tools: build once, use from any host (M+N, not M×N).
+- Host (AI app) → client (MCP connector) → server (my tools).
+- Servers expose tools (actions), resources (read-only data) and prompts (templates).
+- Transports: stdio (local process) vs Streamable HTTP (remote; required by Copilot Studio).
+- MCP itself has no AI in it: my test client listed and called tools with no model.
+
+## What I built
+- ASP.NET Core MCP server: AddMcpServer().WithHttpTransport().WithToolsFromAssembly(), MapMcp("/mcp")
+- 4 tools moved from my Day 4 agent; TaskStore injected via DI
+- Tool names exposed in snake_case (GetOverdueTasks → get_overdue_tasks)
+
+## Security (todo)
+- No authentication yet: anyone who can reach the URL can call the tools.
+  Fine on localhost; must add auth before exposing it (Days 11–20).
