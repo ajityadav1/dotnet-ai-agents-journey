@@ -137,3 +137,32 @@ for one retry. Valid JSON doesn't mean correct data."
 - Changing a description on the server changed agent behaviour: descriptions are the shared contract.
 - Server down mid-conversation: (what happened). Production needs retries, timeouts, health checks.
 - Next: Copilot Studio as a second host (pending approval); then auth + tracing (Project 1).
+
+
+# Day 8: Copilot Studio (APL-6006 prep)
+
+## Done
+- Completed learning path: "Create agents with the Microsoft Copilot harness in
+  Microsoft Copilot Studio" (5 modules, trophy earned 7 Dec 2026)
+- Note: APL-7008 is retired; my target is APL-6006 "Build an agent in Microsoft
+  Copilot Studio" (updated 13 Nov 2026 for the Copilot harness)
+
+## Key ideas (my own words)
+- Harness = [what it is, and standard vs Microsoft Copilot harness]
+- Knowledge vs tool vs skill vs workflow = [one line each]
+- Workflow instead of agent reasoning when = [your answer]
+- Evaluate tab vs Preview = [your answer]
+- Why turn web search off for a company agent = [your answer]
+- Credits: [what uses them on the new harness]
+
+## Same ideas as my C# agent
+- Instructions        = system prompt (ChatOptions.Instructions)
+- Tools               = AIFunctions / MCP tools; descriptions drive tool choice
+- Workflow            = deterministic code path, like my TaskTools methods
+- Evaluate tab        = my README results table, but repeatable
+- MCP server as tool  = what I built on Day 6
+
+## APL-6006 checklist (✅ can do / 🟡 read only / ❌ not yet)
+| Area | Rating |
+|---|---|
+| Create agent, instructions, suggested prompts,
