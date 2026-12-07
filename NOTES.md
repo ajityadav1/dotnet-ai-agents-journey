@@ -82,3 +82,31 @@ for one retry. Valid JSON doesn't mean correct data."
 
 - Removed "never invent": (what happened)
 - Follow-up "which of those" failed: there's no memory yet (fixed on Day 5)
+
+# Day 5: conversations and memory
+
+## What I learned
+- AgentSession holds the conversation. Passing the same session to RunAsync = memory.
+- The model itself still remembers nothing: the session's messages are re-sent every turn.
+- SerializeSession / DeserializeSessionAsync let a conversation survive restarts.
+- session.json contains tool calls and results too, not just text.
+
+## Results
+- "Which of those are overdue?" worked after "What is Sana working on?" (failed on Day 4)
+- Resumed after a restart: (yes/no)
+- /new forgot everything: (yes/no)
+
+## Token growth
+| Turn | Input tokens |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
+| 5 | |
+| 6 | |
+
+- Why it grows: the whole history is sent every turn → more cost and latency.
+- Fixes: keep the last N turns, or summarise older turns.
+- Privacy: stored conversations can hold personal or client data → secure storage,
+  access control, retention and deletion policy.

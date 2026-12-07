@@ -1,0 +1,12 @@
+[
+  { "id": 1,  "title": "Vendor API integration",   "owner": "Priya", "status": "InProgress", "dueDate": "2026-11-28" },
+  { "id": 2,  "title": "UAT sign-off",             "owner": "Priya", "status": "NotStarted", "dueDate": "2026-12-20" },
+  { "id": 3,  "title": "Data migration script",    "owner": "Rahul", "status": "Done",       "dueDate": "2026-11-30" },
+  { "id": 4,  "title": "Performance testing",      "owner": "Rahul", "status": "InProgress", "dueDate": "2026-12-03" },
+  { "id": 5,  "title": "Fix 40 QA bugs",           "owner": "Sana",  "status": "InProgress", "dueDate": "2026-12-01" },
+  { "id": 6,  "title": "Regression suite",         "owner": "Sana",  "status": "NotStarted", "dueDate": "2026-12-15" },
+  { "id": 7,  "title": "Licence renewal",          "owner": "Kiran", "status": "NotStarted", "dueDate": "2026-11-25" },
+  { "id": 8,  "title": "Release notes",            "owner": "Kiran", "status": "Done",       "dueDate": "2026-12-02" },
+  { "id": 9,  "title": "Stakeholder demo",         "owner": "Meera", "status": "InProgress", "dueDate": "2026-12-18" },
+  { "id": 10, "title": "Budget review",            "owner": "Meera", "status": "NotStarted", "dueDate": "2026-12-05" }
+]
