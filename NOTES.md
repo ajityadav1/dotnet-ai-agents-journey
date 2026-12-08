@@ -232,4 +232,22 @@ for one retry. Valid JSON doesn't mean correct data."
 - [ ] Lab connectivity check
 - [ ] Hands-on practice: waiting for dev environment approval
 
+# Day 10: Portfolio-ready
+
+## Done
+- Safety check: .gitignore, no secrets in files or history, no company references
+- Solution file: whole repo builds with one `dotnet build`
+- README rewritten: what it demonstrates, architecture, run steps, results
+- GitHub: description, topics, pinned [, made public]
+
+## 10-day retro (my own words)
+- Hardest part: [ ]
+- Biggest lesson: [ ]
+- What I can now explain in an interview: [ ]
+
+## Still open
+- [ ] APL-6006 assessment lab
+- [ ] Copilot Studio as a second MCP host (waiting for approval)
+- [ ] Project 1: auth + tracing + evaluation + deploy
+
 

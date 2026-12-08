@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="day01-chat/day01-chat.csproj" />
+  <Project Path="day02-structured/day02-structured.csproj" />
+  <Project Path="day03-tools/day03-tools.csproj" />
+  <Project Path="day04-agent/day04-agent.csproj" />
+  <Project Path="day05-memory/day05-memory.csproj" />
+  <Project Path="day06-mcp-check/day06-mcp-check.csproj" />
+  <Project Path="day06-mcp-server/day06-mcp-server.csproj" />
+  <Project Path="day07-agent-mcp/day07-agent-mcp.csproj" />
+</Solution>
