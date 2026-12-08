@@ -165,4 +165,71 @@ for one retry. Valid JSON doesn't mean correct data."
 ## APL-6006 checklist (✅ can do / 🟡 read only / ❌ not yet)
 | Area | Rating |
 |---|---|
-| Create agent, instructions, suggested prompts,
+| Create agent, instructions, suggested prompts, language, solution | [ ] |
+| Content moderation, model, disable web search, knowledge | [ ] |
+| Create / update / delete a skill | [ ] |
+| Workflow: steps, inputs/outputs, human approval, monitoring | [ ] |
+| Tool: add, inputs, outputs, reference in instructions | [ ] |
+| Share / publish an agent | [ ] |
+
+## Open
+- [ ] Practice environment: waiting for manager reply (dev env + credits)
+- [ ] Lab connectivity check run (https://labondemand.com/Launch/122B02AA)
+- [ ] Book/take APL-6006 on Day 9
+
+## Done
+- Completed learning path: "Create agents with the Microsoft Copilot harness in
+  Microsoft Copilot Studio" (5 modules, trophy earned 7 Dec 2026)
+- Note: APL-7008 is retired; my target is APL-6006 "Build an agent in Microsoft
+  Copilot Studio" (updated 13 Nov 2026 for the Copilot harness)
+
+## Key ideas (my own words)
+- Harness = [what it is, and standard vs Microsoft Copilot harness]
+- Knowledge vs tool vs skill vs workflow = [one line each]
+- Workflow instead of agent reasoning when = [your answer]
+- Evaluate tab vs Preview = [your answer]
+- Why turn web search off for a company agent = [your answer]
+- Credits: [what uses them on the new harness]
+
+## Same ideas as my C# agent
+- Instructions        = system prompt (ChatOptions.Instructions)
+- Tools               = AIFunctions / MCP tools; descriptions drive tool choice
+- Workflow            = deterministic code path, like my TaskTools methods
+- Evaluate tab        = my README results table, but repeatable
+- MCP server as tool  = what I built on Day 6
+
+## APL-6006 checklist (✅ can do / 🟡 read only / ❌ not yet)
+| Area | Rating |
+|---|---|
+| Create agent, instructions, suggested prompts, language, solution | [ ] |
+| Content moderation, model, disable web search, knowledge | [ ] |
+| Create / update / delete a skill | [ ] |
+| Workflow: steps, inputs/outputs, human approval, monitoring | [ ] |
+| Tool: add, inputs, outputs, reference in instructions | [ ] |
+| Share / publish an agent | [ ] |
+
+## Open
+- [ ] Practice environment: waiting for manager reply (dev env + credits)
+- [ ] Lab connectivity check run (https://labondemand.com/Launch/122B02AA)
+- [ ] Book/take APL-6006 on Day 9
+
+# Day 9: Copilot Studio exercises (Learn) + Python
+
+## Done
+- Worked through the Microsoft Learn exercise units for the Copilot harness:
+  - Create an equipment recommendation agent (knowledge, tools, skills)
+  - Create a task notification agent and workflow (inputs/outputs, confirmation)
+  - Evaluate and publish a support policy agent (Evaluate tab, sharing)
+- Python: day09_csv.py, which counts open tasks per owner from tasks.json
+  and writes them to a CSV (json, pathlib, collections.Counter, csv)
+
+## Learned (my own words)
+- [one or two lines from the exercises, e.g. where workflows/skills live]
+- Python: Counter = C# GroupBy + Count; open(..., newline="") avoids blank CSV rows on Windows
+
+## Not done yet
+- [ ] APL-6006 assessment lab (not taken yet)
+- [ ] Lab connectivity check
+- [ ] Hands-on practice: waiting for dev environment approval
+
+
